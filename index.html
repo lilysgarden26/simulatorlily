@@ -721,7 +721,7 @@
                         <div class="control-item">
                             <div class="control-head">
                                 <span class="control-label">궤도 반지름 배수 (r)</span>
-                                <span id="valLabelR" class="control-val mono">1r (8.00 × 10⁶ m)</span>
+                                <span id="valLabelR" class="control-val mono">1r (1 × 10⁷ m)</span>
                             </div>
 
                             <div class="custom-slider-container" id="sliderBoxR" role="slider" tabindex="0" aria-label="궤도 반지름 배수" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
@@ -772,7 +772,7 @@
             <!-- 3. 공식 대입 과정 시각화 패널 -->
             <section class="panel">
                 <div class="panel-header">
-                    <span class="panel-title">3. 공식 대입 과정</span>
+                    <span class="panel-title">3. 공식 대입 과정 (기약근호 · 기약분수 표기)</span>
                     <div class="tab-group">
                         <button type="button" id="tabRatio" class="tab-btn active" onclick="switchFormulaMode('ratio')">배수 대입식 (r, m 기준)</button>
                         <button type="button" id="tabSI" class="tab-btn" onclick="switchFormulaMode('si')">실제 SI 수치 대입식</button>
@@ -785,7 +785,7 @@
                         <div class="formula-card">
                             <div class="formula-card-head">
                                 <span class="formula-name">(1) 구심력 (만유인력) F</span>
-                                <span id="badgeF" class="formula-result mono">1.00 F₀</span>
+                                <span id="badgeF" class="formula-result mono">F₀</span>
                             </div>
                             <div class="formula-steps mono" id="stepsF"></div>
                         </div>
@@ -794,7 +794,7 @@
                         <div class="formula-card">
                             <div class="formula-card-head">
                                 <span class="formula-name">(2) 구심 가속도 a</span>
-                                <span id="badgeA" class="formula-result mono">1.00 a₀</span>
+                                <span id="badgeA" class="formula-result mono">a₀</span>
                             </div>
                             <div class="formula-steps mono" id="stepsA"></div>
                         </div>
@@ -803,7 +803,7 @@
                         <div class="formula-card">
                             <div class="formula-card-head">
                                 <span class="formula-name">(3) 공전 속력 v</span>
-                                <span id="badgeV" class="formula-result mono">1.00 v₀</span>
+                                <span id="badgeV" class="formula-result mono">v₀</span>
                             </div>
                             <div class="formula-steps mono" id="stepsV"></div>
                         </div>
@@ -812,7 +812,7 @@
                         <div class="formula-card">
                             <div class="formula-card-head">
                                 <span class="formula-name">(4) 공전 주기 T</span>
-                                <span id="badgeT" class="formula-result mono">1.00 T₀</span>
+                                <span id="badgeT" class="formula-result mono">T₀</span>
                             </div>
                             <div class="formula-steps mono" id="stepsT"></div>
                         </div>
@@ -824,17 +824,17 @@
             <section class="panel">
                 <div class="panel-header">
                     <span class="panel-title">4. 기준 상태(1r, 1m) 대비 물리량 정량 비교표</span>
-                    <span class="panel-meta">비례 관계 및 상대 크기</span>
+                    <span class="panel-meta">비례 관계 및 정확한 수식 값</span>
                 </div>
 
                 <div class="panel-body">
                     <table class="comp-table">
                         <thead>
                             <tr>
-                                <th style="width: 24%;">물리량</th>
-                                <th style="width: 22%;">비례 관계</th>
-                                <th style="width: 18%; text-align: right;">기준 대비 배율</th>
-                                <th style="width: 20%; text-align: right;">실제 값 (SI)</th>
+                                <th style="width: 22%;">물리량</th>
+                                <th style="width: 20%;">비례 관계</th>
+                                <th style="width: 20%; text-align: right;">기준 대비 배율</th>
+                                <th style="width: 22%; text-align: right;">실제 값 (SI)</th>
                                 <th style="width: 16%;">상대 막대</th>
                             </tr>
                         </thead>
@@ -842,8 +842,8 @@
                             <tr>
                                 <td><strong>구심력 (F)</strong></td>
                                 <td class="mono">F ∝ m · r⁻²</td>
-                                <td class="blue-cell mono" id="tblMultF">1.00배</td>
-                                <td class="num-cell mono" id="tblSiF">6.25 kN</td>
+                                <td class="blue-cell mono" id="tblMultF">1배</td>
+                                <td class="num-cell mono" id="tblSiF">4 × 10³ N</td>
                                 <td>
                                     <div class="bar-track">
                                         <div class="bar-fill" id="barF" style="width: 20%;"></div>
@@ -853,8 +853,8 @@
                             <tr>
                                 <td><strong>구심 가속도 (a)</strong></td>
                                 <td class="mono">a ∝ r⁻²</td>
-                                <td class="blue-cell mono" id="tblMultA">1.00배</td>
-                                <td class="num-cell mono" id="tblSiA">6.25 m/s²</td>
+                                <td class="blue-cell mono" id="tblMultA">1배</td>
+                                <td class="num-cell mono" id="tblSiA">4 m/s²</td>
                                 <td>
                                     <div class="bar-track">
                                         <div class="bar-fill" id="barA" style="width: 100%;"></div>
@@ -864,8 +864,8 @@
                             <tr>
                                 <td><strong>공전 속력 (v)</strong></td>
                                 <td class="mono">v ∝ r⁻¹/²</td>
-                                <td class="blue-cell mono" id="tblMultV">1.00배</td>
-                                <td class="num-cell mono" id="tblSiV">7.07 km/s</td>
+                                <td class="blue-cell mono" id="tblMultV">1배</td>
+                                <td class="num-cell mono" id="tblSiV">2√10 × 10³ m/s</td>
                                 <td>
                                     <div class="bar-track">
                                         <div class="bar-fill" id="barV" style="width: 100%;"></div>
@@ -875,8 +875,8 @@
                             <tr>
                                 <td><strong>공전 주기 (T)</strong></td>
                                 <td class="mono">T ∝ r³/²</td>
-                                <td class="blue-cell mono" id="tblMultT">1.00배</td>
-                                <td class="num-cell mono" id="tblSiT">118.5 분</td>
+                                <td class="blue-cell mono" id="tblMultT">1배</td>
+                                <td class="num-cell mono" id="tblSiT">1000√10π s</td>
                                 <td>
                                     <div class="bar-track">
                                         <div class="bar-fill" id="barT" style="width: 8.9%;"></div>
@@ -887,7 +887,7 @@
                     </table>
 
                     <div class="note-box" id="summaryNote">
-                        핵심 원리: 위성의 질량(m)이 변하더라도 구심 가속도(a), 공전 속력(v), 공전 주기(T) 유도 식에서 질량 m이 약분되므로 변하지 않으며, 오직 구심력(F)만 질량에 비례하여 변합니다.
+                        기준 상태(1r, 1m)입니다. 위성 질량(m)만 변화시키면 구심력(F)만 비례하여 변하고, 구심 가속도(a)·공전 속력(v)·공전 주기(T)는 변하지 않습니다.
                     </div>
                 </div>
             </section>
@@ -897,16 +897,18 @@
     <script>
         /* =====================================================================
            1. 물리 상수 및 상태 정의
+           - 소숫점 변환 없이 정확한 루트/분수로 계산되도록 기준값 설정:
+             GM = 4 × 10^14 m³/s², r₀ = 1.0 × 10^7 m, m₀ = 1000 kg
            ===================================================================== */
         const CONST = {
-            GM: 4.0e14,     // 지구 중력 상수 GM = 4.0 × 10^14 N·m²/kg
-            R0: 8.0e6,      // 기준 궤도 반지름 1r = 8.0 × 10^6 m (8,000 km)
-            M0: 1000        // 기준 인공위성 질량 1m = 1,000 kg
+            GM_COEFF: 4,    // GM = 4 × 10^14 m³/s²
+            R0_EXP: 7,      // r₀ = 1 × 10^7 m
+            M0: 1000        // m₀ = 1000 kg
         };
 
         const state = {
-            rMult: 1.0,             // 1.0 ~ 5.0
-            mMult: 1.0,             // 1.0 ~ 5.0
+            rMult: 1.0,             // 1.0 ~ 5.0 (0.5 단위)
+            mMult: 1.0,             // 1.0 ~ 5.0 (0.5 단위)
             isRunning: true,
             angle: 0,               // 현재 위성 각도 (rad)
             elapsedT0: 0,           // 경과 시간 (기준 주기 T0 배수)
@@ -917,20 +919,175 @@
         const ctx = canvas.getContext('2d');
 
         /* =====================================================================
-           2. 숫자 포맷팅 (정수일 때 '2r', 소수일 때 '2.4r' 깔끔 표기)
+           2. 정확한 기약분수 및 기약근호(√) 산출 수학 엔진 (ExactMath)
+           - 모든 유리수 및 제곱근 연산을 소숫점 근사 없이 정수 배열로 처리
            ===================================================================== */
-        function formatMult(val) {
-            const rounded = Math.round(val * 10) / 10;
-            return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
-        }
+        const ExactMath = {
+            gcd(a, b) {
+                a = Math.abs(Math.round(a));
+                b = Math.abs(Math.round(b));
+                while (b !== 0) {
+                    const t = b;
+                    b = a % b;
+                    a = t;
+                }
+                return a || 1;
+            },
 
-        function formatSquareStr(val) {
-            const sq = Math.round(val * val * 100) / 100;
-            return Number.isInteger(sq) ? String(sq) : sq.toFixed(2);
-        }
+            // 유리수 기약분수화: { p, q } (p/q)
+            reduceFrac(p, q) {
+                if (p === 0) return { p: 0, q: 1 };
+                const g = this.gcd(p, q);
+                return { p: Math.round(p / g), q: Math.round(q / g) };
+            },
+
+            // 0.5 단위 숫자를 기약분수 { p, q }로 변환 (예: 1.5 -> 3/2, 2 -> 2/1)
+            toFrac(val) {
+                const p = Math.round(val * 2);
+                return this.reduceFrac(p, 2);
+            },
+
+            // 양의 정수 n에서 최대 제곱인수 추출: n = outside^2 * inside
+            extractSquare(n) {
+                n = Math.round(n);
+                if (n === 0) return { outside: 0, inside: 1 };
+                let outside = 1;
+                let inside = n;
+                for (let d = 2; d * d <= inside; d++) {
+                    while (inside % (d * d) === 0) {
+                        outside *= d;
+                        inside /= (d * d);
+                    }
+                }
+                return { outside, inside };
+            },
+
+            // √(num / den)을 유리화 및 기약근호화하여 { numCoeff, rad, den } 반환
+            // 최종 값: (numCoeff * √rad) / den
+            simplifySqrtFrac(num, den) {
+                const base = this.reduceFrac(num, den);
+                // 분모 유리화: √(p/q) = √(p*q) / q
+                const sq = this.extractSquare(base.p * base.q);
+                const simp = this.reduceFrac(sq.outside, base.q);
+                return {
+                    numCoeff: simp.p,
+                    rad: sq.inside,
+                    den: simp.q
+                };
+            },
+
+            // { p, q }를 인라인 텍스트로 포맷 (예: 1 -> "1", 3/2 -> "3/2")
+            formatFracInline(f, unit = '') {
+                if (f.p === 0) return '0';
+                if (f.q === 1) {
+                    if (unit && f.p === 1) return unit;
+                    return `${f.p}${unit}`;
+                }
+                return unit ? `(${f.p}/${f.q})${unit}` : `${f.p}/${f.q}`;
+            },
+
+            // { p, q }를 HTML 세로 분수(.frac)로 포맷
+            formatFracHTML(f, unit = '') {
+                if (f.p === 0) return '0';
+                if (f.q === 1) {
+                    if (unit && f.p === 1) return unit;
+                    return `${f.p}${unit}`;
+                }
+                return `<span class="frac"><span class="frac-num">${f.p}</span><span class="frac-den">${f.q}</span></span>${unit}`;
+            },
+
+            // { numCoeff, rad, den }를 인라인 텍스트로 포맷 (예: "2√2", "√6/3")
+            formatRadicalInline(r, unit = '') {
+                if (r.numCoeff === 0) return '0';
+                const hasRad = r.rad > 1;
+                let topStr = '';
+                if (hasRad) {
+                    topStr = r.numCoeff === 1 ? `√${r.rad}` : `${r.numCoeff}√${r.rad}`;
+                } else {
+                    topStr = `${r.numCoeff}`;
+                }
+
+                if (r.den === 1) {
+                    if (unit && !hasRad && r.numCoeff === 1) return unit;
+                    return `${topStr}${unit}`;
+                }
+                return unit ? `(${topStr}/${r.den})${unit}` : `${topStr}/${r.den}`;
+            },
+
+            // { numCoeff, rad, den }를 HTML 세로 분수 및 근호(.sqrt)로 포맷
+            formatRadicalHTML(r, unit = '') {
+                if (r.numCoeff === 0) return '0';
+                const hasRad = r.rad > 1;
+                let topHTML = '';
+                if (hasRad) {
+                    const coeffPart = r.numCoeff === 1 ? '' : `${r.numCoeff}`;
+                    topHTML = `${coeffPart}<span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-inner">${r.rad}</span></span>`;
+                } else {
+                    topHTML = `${r.numCoeff}`;
+                }
+
+                if (r.den === 1) {
+                    if (unit && !hasRad && r.numCoeff === 1) return unit;
+                    return `${topHTML}${unit}`;
+                }
+                return `<span class="frac"><span class="frac-num">${topHTML}</span><span class="frac-den">${r.den}</span></span>${unit}`;
+            },
+
+            // 물리량 전체 정밀 계산 (소숫점 0%)
+            computeAll(nVal, kVal) {
+                const nFrac = this.toFrac(nVal); // n = p_n / q_n
+                const kFrac = this.toFrac(kVal); // k = p_k / q_k
+
+                // 1) n² = p_n² / q_n²
+                const nSq = this.reduceFrac(nFrac.p * nFrac.p, nFrac.q * nFrac.q);
+
+                // 2) 구심 가속도 배율: a / a₀ = 1 / n² = q_n² / p_n²
+                const multA = this.reduceFrac(nFrac.q * nFrac.q, nFrac.p * nFrac.p);
+
+                // 3) 구심력 배율: F / F₀ = k / n² = (p_k * q_n²) / (q_k * p_n²)
+                const multF = this.reduceFrac(kFrac.p * nFrac.q * nFrac.q, kFrac.q * nFrac.p * nFrac.p);
+
+                // 4) 공전 속력 배율: v / v₀ = √(1 / n) = √(q_n / p_n)
+                const multV = this.simplifySqrtFrac(nFrac.q, nFrac.p);
+
+                // 5) 공전 주기 배율: T / T₀ = √(n³) = √(p_n³ / q_n³)
+                const multT = this.simplifySqrtFrac(Math.pow(nFrac.p, 3), Math.pow(nFrac.q, 3));
+
+                // 6) 실제 SI 단위 정확한 값 계산
+                // 기준(1r, 1m): r₀ = 10^7 m, m₀ = 10^3 kg, GM = 4 × 10^14 m³/s²
+                // - F = (GM * m₀ * k) / (r₀² * n²) = (4 * 10^17 * k) / (10^14 * n²) = 4000 * (k / n²) N
+                const siF_N = this.reduceFrac(4000 * multF.p, multF.q);
+
+                // - a = GM / (r₀² * n²) = 4 / n² m/s²
+                const siA = this.reduceFrac(4 * multA.p, multA.q);
+
+                // - v = √(GM / (r₀ * n)) = √(4 × 10^7 / n) = 10³ × √(40 / n) = 10³ × √(40 * q_n / p_n) m/s
+                const siV_10e3 = this.simplifySqrtFrac(40 * nFrac.q, nFrac.p);
+
+                // - T = 2π √(r₀³ * n³ / GM) = 2π √(10^21 * n³ / (4 × 10^14)) = π √(10^7 * n³) = 10³ π √(10 * p_n³ / q_n³) s
+                const siT_raw = this.simplifySqrtFrac(10 * Math.pow(nFrac.p, 3), Math.pow(nFrac.q, 3));
+                const siT_pi = this.reduceFrac(1000 * siT_raw.numCoeff, siT_raw.den);
+                const siT_rad = siT_raw.rad;
+
+                return {
+                    nFrac,
+                    kFrac,
+                    nSq,
+                    multF,
+                    multA,
+                    multV,
+                    multT,
+                    siF_N,
+                    siA,
+                    siV_10e3,
+                    siT_pi,
+                    siT_rad
+                };
+            }
+        };
 
         /* =====================================================================
-           3. 커스텀 드래그 슬라이더 바인딩 (마우스/터치 부드러운 연속 조절)
+           3. 커스텀 드래그 슬라이더 바인딩 (0.5 단위 정확한 유리수 스냅)
            ===================================================================== */
         function bindCustomSlider(containerId, type) {
             const container = document.getElementById(containerId);
@@ -940,9 +1097,9 @@
                 const rect = container.getBoundingClientRect();
                 let ratio = (clientX - rect.left) / rect.width;
                 ratio = Math.max(0, Math.min(1, ratio));
-                // 0.1 단위로 스냅하여 깔끔하고 정밀한 탐구 가능
+                // 0.5 단위로 스냅하여 정확한 기약근호·분수 탐구 지원
                 const rawVal = 1.0 + ratio * 4.0;
-                const snappedVal = Math.round(rawVal * 10) / 10;
+                const snappedVal = Math.round(rawVal * 2) / 2;
                 setParam(type, snappedVal);
             }
 
@@ -967,18 +1124,19 @@
                 const current = type === 'r' ? state.rMult : state.mMult;
                 if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
                     e.preventDefault();
-                    setParam(type, Math.max(1.0, Math.round((current - 0.1) * 10) / 10));
+                    setParam(type, Math.max(1.0, Math.round((current - 0.5) * 2) / 2));
                 } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
                     e.preventDefault();
-                    setParam(type, Math.min(5.0, Math.round((current + 0.1) * 10) / 10));
+                    setParam(type, Math.min(5.0, Math.round((current + 0.5) * 2) / 2));
                 }
             });
         }
 
         function setParam(type, val) {
-            const clamped = Math.max(1.0, Math.min(5.0, Math.round(val * 10) / 10));
+            const clamped = Math.max(1.0, Math.min(5.0, Math.round(val * 2) / 2));
             const pct = ((clamped - 1.0) / 4.0) * 100;
-            const labelStr = formatMult(clamped);
+            const fracObj = ExactMath.toFrac(clamped);
+            const labelStr = ExactMath.formatFracInline(fracObj);
 
             if (type === 'r') {
                 state.rMult = clamped;
@@ -986,8 +1144,8 @@
                 document.getElementById('thumbR').style.left = `${pct}%`;
                 document.getElementById('sliderBoxR').setAttribute('aria-valuenow', clamped);
 
-                const rMeters = (clamped * 8.0).toFixed(2);
-                document.getElementById('valLabelR').textContent = `${labelStr}r (${rMeters} × 10⁶ m)`;
+                const rSiStr = ExactMath.formatFracInline(fracObj, ' × 10⁷ m');
+                document.getElementById('valLabelR').textContent = `${labelStr}r (${rSiStr})`;
 
                 document.querySelectorAll('#presetsR .preset-btn').forEach(btn => {
                     const bVal = parseFloat(btn.dataset.val);
@@ -1008,8 +1166,10 @@
                 });
             }
 
+            const rBadge = ExactMath.formatFracInline(ExactMath.toFrac(state.rMult));
+            const mBadge = ExactMath.formatFracInline(ExactMath.toFrac(state.mMult));
             document.getElementById('paramBadge').textContent =
-                `궤도 반지름: ${formatMult(state.rMult)}r | 질량: ${formatMult(state.mMult)}m`;
+                `궤도 반지름: ${rBadge}r | 질량: ${mBadge}m`;
 
             updatePhysicsAndDOM();
             renderSimulation();
@@ -1065,59 +1225,89 @@
         }
 
         /* =====================================================================
-           5. 물리량 계산, 수식 대입 렌더링 및 정량 비교표 업데이트
+           5. 물리량 계산, 수식 대입 렌더링 및 정량 비교표 업데이트 (소숫점 0%)
            ===================================================================== */
+        function formatSiTInline(math) {
+            const radStr = math.siT_rad > 1 ? `√${math.siT_rad}` : '';
+            if (math.siT_pi.q === 1) {
+                return `${math.siT_pi.p}${radStr}π s`;
+            }
+            return `(${math.siT_pi.p}${radStr}/${math.siT_pi.q})π s`;
+        }
+
+        function formatSiTHTML(math) {
+            const radHTML = math.siT_rad > 1
+                ? `<span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-inner">${math.siT_rad}</span></span>`
+                : '';
+            if (math.siT_pi.q === 1) {
+                return `${math.siT_pi.p}${radHTML}π s`;
+            }
+            return `<span class="frac"><span class="frac-num">${math.siT_pi.p}${radHTML}</span><span class="frac-den">${math.siT_pi.q}</span></span>π s`;
+        }
+
         function updatePhysicsAndDOM() {
             const n = state.rMult;
             const k = state.mMult;
-            const nStr = formatMult(n);
-            const kStr = formatMult(k);
-            const nSqStr = formatSquareStr(n);
+            const math = ExactMath.computeAll(n, k);
 
-            // 기준 상태 대비 배율 계산
-            const multF = k / (n * n);
-            const multA = 1 / (n * n);
-            const multV = 1 / Math.sqrt(n);
-            const multT = n * Math.sqrt(n);
+            const nStr = ExactMath.formatFracInline(math.nFrac);
+            const kStr = ExactMath.formatFracInline(math.kFrac);
 
-            // 실제 SI 단위 물리량 계산
-            const rSI = n * CONST.R0;
-            const mSI = k * CONST.M0;
-            const fSI = (CONST.GM * mSI) / (rSI * rSI);     // 기준: 6250 N = 6.25 kN
-            const aSI = CONST.GM / (rSI * rSI);             // 기준: 6.25 m/s²
-            const vSI = Math.sqrt(CONST.GM / rSI);          // 기준: 7071 m/s = 7.07 km/s
-            const tSec = 2 * Math.PI * Math.sqrt(Math.pow(rSI, 3) / CONST.GM); // 기준: 7108.6 s
-            const tMin = tSec / 60;                         // 기준: 118.5 분
+            // 인라인 텍스트 문자열 (비교표 및 배지용 - 소숫점 없음)
+            const multFInline = ExactMath.formatFracInline(math.multF, ' F₀');
+            const multAInline = ExactMath.formatFracInline(math.multA, ' a₀');
+            const multVInline = ExactMath.formatRadicalInline(math.multV, ' v₀');
+            const multTInline = ExactMath.formatRadicalInline(math.multT, ' T₀');
 
-            // 정량 비교표 업데이트
-            document.getElementById('tblMultF').textContent = `${multF.toFixed(2)}배`;
-            document.getElementById('tblSiF').textContent = `${(fSI / 1000).toFixed(2)} kN`;
-            document.getElementById('barF').style.width = `${Math.min(100, (multF / 5.0) * 100)}%`;
+            const multFBadge = ExactMath.formatFracInline(math.multF, '배');
+            const multABadge = ExactMath.formatFracInline(math.multA, '배');
+            const multVBadge = ExactMath.formatRadicalInline(math.multV, '배');
+            const multTBadge = ExactMath.formatRadicalInline(math.multT, '배');
 
-            document.getElementById('tblMultA').textContent = `${multA.toFixed(2)}배`;
-            document.getElementById('tblSiA').textContent = `${aSI.toFixed(2)} m/s²`;
-            document.getElementById('barA').style.width = `${Math.min(100, multA * 100)}%`;
+            const siFInline = ExactMath.formatFracInline(math.siF_N, ' N');
+            const siAInline = ExactMath.formatFracInline(math.siA, ' m/s²');
+            const siVInline = ExactMath.formatRadicalInline(math.siV_10e3, ' × 10³ m/s');
+            const siTInline = formatSiTInline(math);
 
-            document.getElementById('tblMultV').textContent = `${multV.toFixed(2)}배`;
-            document.getElementById('tblSiV').textContent = `${(vSI / 1000).toFixed(2)} km/s`;
-            document.getElementById('barV').style.width = `${Math.min(100, multV * 100)}%`;
+            // HTML 수식 문자열 (세로 분수 및 제곱근 적용)
+            const multFHTML = ExactMath.formatFracHTML(math.multF, ' F₀');
+            const multAHTML = ExactMath.formatFracHTML(math.multA, ' a₀');
+            const multVHTML = ExactMath.formatRadicalHTML(math.multV, ' v₀');
+            const multTHTML = ExactMath.formatRadicalHTML(math.multT, ' T₀');
 
-            document.getElementById('tblMultT').textContent = `${multT.toFixed(2)}배`;
-            document.getElementById('tblSiT').textContent = `${tMin.toFixed(1)} 분`;
-            // 최대 5r일 때 5*sqrt(5) ≈ 11.18배를 100% 기준으로 표시
-            document.getElementById('barT').style.width = `${Math.min(100, (multT / 11.18) * 100)}%`;
+            const siFHTML = ExactMath.formatFracHTML(math.siF_N, ' N');
+            const siAHTML = ExactMath.formatFracHTML(math.siA, ' m/s²');
+            const siVHTML = ExactMath.formatRadicalHTML(math.siV_10e3, ' × 10³ m/s');
+            const siTHTML = formatSiTHTML(math);
+
+            // 정량 비교표 업데이트 (모든 셀 기약근호/기약분수 표기)
+            document.getElementById('tblMultF').textContent = multFBadge;
+            document.getElementById('tblSiF').textContent = siFInline;
+            document.getElementById('barF').style.width = `${Math.min(100, ((k / (n * n)) / 5.0) * 100)}%`;
+
+            document.getElementById('tblMultA').textContent = multABadge;
+            document.getElementById('tblSiA').textContent = siAInline;
+            document.getElementById('barA').style.width = `${Math.min(100, (1 / (n * n)) * 100)}%`;
+
+            document.getElementById('tblMultV').textContent = multVBadge;
+            document.getElementById('tblSiV').textContent = siVInline;
+            document.getElementById('barV').style.width = `${Math.min(100, (1 / Math.sqrt(n)) * 100)}%`;
+
+            document.getElementById('tblMultT').textContent = multTBadge;
+            document.getElementById('tblSiT').textContent = siTInline;
+            document.getElementById('barT').style.width = `${Math.min(100, ((n * Math.sqrt(n)) / (5 * Math.sqrt(5))) * 100)}%`;
 
             // 수식 카드 우측 결과 배지 업데이트
             if (state.formulaMode === 'ratio') {
-                document.getElementById('badgeF').textContent = `${multF.toFixed(2)} F₀`;
-                document.getElementById('badgeA').textContent = `${multA.toFixed(2)} a₀`;
-                document.getElementById('badgeV').textContent = `${multV.toFixed(2)} v₀`;
-                document.getElementById('badgeT').textContent = `${multT.toFixed(2)} T₀`;
+                document.getElementById('badgeF').textContent = multFInline;
+                document.getElementById('badgeA').textContent = multAInline;
+                document.getElementById('badgeV').textContent = multVInline;
+                document.getElementById('badgeT').textContent = multTInline;
             } else {
-                document.getElementById('badgeF').textContent = `${(fSI / 1000).toFixed(2)} kN`;
-                document.getElementById('badgeA').textContent = `${aSI.toFixed(2)} m/s²`;
-                document.getElementById('badgeV').textContent = `${(vSI / 1000).toFixed(2)} km/s`;
-                document.getElementById('badgeT').textContent = `${tMin.toFixed(1)} 분`;
+                document.getElementById('badgeF').textContent = siFInline;
+                document.getElementById('badgeA').textContent = siAInline;
+                document.getElementById('badgeV').textContent = siVInline;
+                document.getElementById('badgeT').textContent = siTInline;
             }
 
             // 수식 대입 과정 HTML 생성
@@ -1138,7 +1328,7 @@
                     </div>
                     <div class="step-row">
                         <span class="step-badge">3. 결과</span>
-                        <span>F = <span class="frac"><span class="frac-num">${kStr}</span><span class="frac-den">${nSqStr}</span></span> · (G <span class="frac"><span class="frac-num">M · m</span><span class="frac-den">r²</span></span>) = <strong>${multF.toFixed(2)} F₀</strong></span>
+                        <span>F = ${ExactMath.formatFracHTML(math.multF)} · (G <span class="frac"><span class="frac-num">M · m</span><span class="frac-den">r²</span></span>) = <strong>${multFHTML}</strong></span>
                     </div>
                 `;
 
@@ -1154,7 +1344,7 @@
                     </div>
                     <div class="step-row">
                         <span class="step-badge">3. 결과</span>
-                        <span>a = <span class="frac"><span class="frac-num">1</span><span class="frac-den">${nSqStr}</span></span> · (<span class="frac"><span class="frac-num">G · M</span><span class="frac-den">r²</span></span>) = <strong>${multA.toFixed(2)} a₀</strong></span>
+                        <span>a = ${ExactMath.formatFracHTML(math.multA)} · (<span class="frac"><span class="frac-num">G · M</span><span class="frac-den">r²</span></span>) = <strong>${multAHTML}</strong></span>
                     </div>
                 `;
 
@@ -1170,7 +1360,7 @@
                     </div>
                     <div class="step-row">
                         <span class="step-badge">3. 결과</span>
-                        <span>v = <span class="frac"><span class="frac-num">1</span><span class="frac-den">√${nStr}</span></span> · <span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-inner"><span class="frac"><span class="frac-num">G · M</span><span class="frac-den">r</span></span></span></span> = <strong>${multV.toFixed(2)} v₀</strong></span>
+                        <span>v = ${ExactMath.formatRadicalHTML(math.multV)} · <span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-inner"><span class="frac"><span class="frac-num">G · M</span><span class="frac-den">r</span></span></span></span> = <strong>${multVHTML}</strong></span>
                     </div>
                 `;
 
@@ -1186,14 +1376,15 @@
                     </div>
                     <div class="step-row">
                         <span class="step-badge">3. 결과</span>
-                        <span>T = (${nStr}√${nStr}) · 2π <span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-inner"><span class="frac"><span class="frac-num">r³</span><span class="frac-den">G · M</span></span></span></span> = <strong>${multT.toFixed(2)} T₀</strong></span>
+                        <span>T = ${ExactMath.formatRadicalHTML(math.multT)} · 2π <span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-inner"><span class="frac"><span class="frac-num">r³</span><span class="frac-den">G · M</span></span></span></span> = <strong>${multTHTML}</strong></span>
                     </div>
                 `;
             } else {
-                // 실제 SI 수치 대입 모드
-                const subRSI = `<span class="sub-box">${(n * 8.0).toFixed(2)}×10⁶</span>`;
-                const subMSI = `<span class="sub-box">${Math.round(mSI).toLocaleString()}</span>`;
-                const subMCancelSI = `<span class="sub-box strike-m">${Math.round(mSI).toLocaleString()}</span>`;
+                // 실제 SI 수치 대입 모드 (GM = 4 × 10^14, r₀ = 10^7 m, m₀ = 1000 kg)
+                const subRSI = `<span class="sub-box">${ExactMath.formatFracInline(math.nFrac, '×10⁷')}</span>`;
+                const mKg = Math.round(k * 1000);
+                const subMSI = `<span class="sub-box">${mKg}</span>`;
+                const subMCancelSI = `<span class="sub-box strike-m">${mKg}</span>`;
 
                 document.getElementById('stepsF').innerHTML = `
                     <div class="step-row">
@@ -1202,11 +1393,11 @@
                     </div>
                     <div class="step-row">
                         <span class="step-badge">2. 수치 대입</span>
-                        <span>F = <span class="frac"><span class="frac-num">(4.0×10¹⁴) × ${subMSI}</span><span class="frac-den">(${subRSI})²</span></span></span>
+                        <span>F = <span class="frac"><span class="frac-num">(4×10¹⁴) × ${subMSI}</span><span class="frac-den">(${subRSI})²</span></span></span>
                     </div>
                     <div class="step-row">
                         <span class="step-badge">3. 결과</span>
-                        <span>F = <strong>${Math.round(fSI).toLocaleString()} N</strong> (${(fSI / 1000).toFixed(2)} kN)</span>
+                        <span>F = <strong>${siFHTML}</strong></span>
                     </div>
                 `;
 
@@ -1217,11 +1408,11 @@
                     </div>
                     <div class="step-row">
                         <span class="step-badge">2. 대입·약분</span>
-                        <span>a = <span class="frac"><span class="frac-num">(4.0×10¹⁴) × ${subMCancelSI}</span><span class="frac-den">${subMCancelSI} × (${subRSI})²</span></span></span>
+                        <span>a = <span class="frac"><span class="frac-num">(4×10¹⁴) × ${subMCancelSI}</span><span class="frac-den">${subMCancelSI} × (${subRSI})²</span></span></span>
                     </div>
                     <div class="step-row">
                         <span class="step-badge">3. 결과</span>
-                        <span>a = <strong>${aSI.toFixed(2)} m/s²</strong></span>
+                        <span>a = <strong>${siAHTML}</strong></span>
                     </div>
                 `;
 
@@ -1232,11 +1423,11 @@
                     </div>
                     <div class="step-row">
                         <span class="step-badge">2. 대입·약분</span>
-                        <span>v = <span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-inner"><span class="frac"><span class="frac-num">(4.0×10¹⁴) × ${subMCancelSI}</span><span class="frac-den">${subMCancelSI} × ${subRSI}</span></span></span></span></span>
+                        <span>v = <span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-inner"><span class="frac"><span class="frac-num">(4×10¹⁴) × ${subMCancelSI}</span><span class="frac-den">${subMCancelSI} × ${subRSI}</span></span></span></span></span>
                     </div>
                     <div class="step-row">
                         <span class="step-badge">3. 결과</span>
-                        <span>v = <strong>${Math.round(vSI).toLocaleString()} m/s</strong> (${(vSI / 1000).toFixed(2)} km/s)</span>
+                        <span>v = <strong>${siVHTML}</strong></span>
                     </div>
                 `;
 
@@ -1247,23 +1438,23 @@
                     </div>
                     <div class="step-row">
                         <span class="step-badge">2. 수치 대입</span>
-                        <span>T = 2π <span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-inner"><span class="frac"><span class="frac-num">(${subRSI})³</span><span class="frac-den">4.0×10¹⁴</span></span></span></span></span>
+                        <span>T = 2π <span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-inner"><span class="frac"><span class="frac-num">(${subRSI})³</span><span class="frac-den">4×10¹⁴</span></span></span></span></span>
                     </div>
                     <div class="step-row">
                         <span class="step-badge">3. 결과</span>
-                        <span>T ≈ <strong>${Math.round(tSec).toLocaleString()} 초</strong> (${tMin.toFixed(1)} 분)</span>
+                        <span>T = <strong>${siTHTML}</strong></span>
                     </div>
                 `;
             }
 
-            // 하단 물리적 요약 안내 갱신
+            // 하단 물리적 요약 안내 갱신 (소숫점 없이 정확한 루트/분수로 안내)
             const noteEl = document.getElementById('summaryNote');
             if (Math.abs(n - 1.0) < 0.01 && Math.abs(k - 1.0) < 0.01) {
                 noteEl.textContent = `기준 상태(1r, 1m)입니다. 위성 질량(m)만 변화시키면 구심력(F)만 비례하여 변하고, 구심 가속도(a)·공전 속력(v)·공전 주기(T)는 변하지 않습니다.`;
             } else if (Math.abs(n - 1.0) < 0.01) {
-                noteEl.textContent = `궤도 반지름은 1r로 고정되고 위성 질량이 ${kStr}m이 되어 구심력(F)만 ${multF.toFixed(2)}배가 되었으며, 질량 m이 약분되는 a, v, T는 1.00배로 동일합니다.`;
+                noteEl.textContent = `궤도 반지름은 1r로 고정되고 위성 질량이 ${kStr}m이 되어 구심력(F)만 ${multFBadge}가 되었으며, 질량 m이 약분되는 a, v, T는 1배로 동일합니다.`;
             } else {
-                noteEl.textContent = `현재 조건(${nStr}r, ${kStr}m)에서 구심력은 ${multF.toFixed(2)}배, 구심 가속도는 ${multA.toFixed(2)}배, 공전 속력은 ${multV.toFixed(2)}배가 되며, 공전 주기는 ${multT.toFixed(2)}배로 길어집니다.`;
+                noteEl.textContent = `현재 조건(${nStr}r, ${kStr}m)에서 구심력은 ${multFBadge}, 구심 가속도는 ${multABadge}, 공전 속력은 ${multVBadge}가 되며, 공전 주기는 ${multTBadge}로 길어집니다.`;
             }
         }
 
@@ -1399,7 +1590,8 @@
 
             ctx.fillStyle = '#0052CC';
             ctx.font = '700 11px ui-monospace, monospace';
-            ctx.fillText(`r = ${formatMult(state.rMult)}r`, (cx + satX) / 2 + 5, (cy + satY) / 2 - 5);
+            const rCanvasLabel = ExactMath.formatFracInline(ExactMath.toFrac(state.rMult));
+            ctx.fillText(`r = ${rCanvasLabel}r`, (cx + satX) / 2 + 5, (cy + satY) / 2 - 5);
 
             // 3. 중앙 행성 (지구 M: #EFEFEF 채우기, #000000 테두리 및 텍스트)
             const earthR = Math.max(15, unitPx * 0.44);
@@ -1491,7 +1683,8 @@
 
             ctx.fillStyle = '#0052CC';
             ctx.font = '700 11px ui-monospace, monospace';
-            ctx.fillText(`위성 (${formatMult(k)}m)`, satX + satR + 7, satY - satR - 4);
+            const kCanvasLabel = ExactMath.formatFracInline(ExactMath.toFrac(k));
+            ctx.fillText(`위성 (${kCanvasLabel}m)`, satX + satR + 7, satY - satR - 4);
         }
 
         /* =====================================================================
